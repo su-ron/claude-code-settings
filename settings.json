@@ -1,0 +1,90 @@
+﻿{
+  "env": {
+    "ANTHROPIC_BASE_URL": "https://api.deepseek.com/anthropic",
+    "ANTHROPIC_AUTH_TOKEN": "sk-your-token-here",
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "deepseek-v4-flash",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "deepseek-v4-pro",
+    "ANTHROPIC_DEFAULT_OPUS_MODEL": "deepseek-reasoner"
+  },
+  "permissions": {
+    "allow": [
+      "Read",
+      "Read(D:\\闇€姹傚紑鍙慭\**)",
+      "Grep",
+      "Glob",
+      "WebFetch",
+      "LS",
+      "Edit(D:\\闇€姹傚紑鍙慭\src\\**)",
+      "Write(D:\\闇€姹傚紑鍙慭\src\\**)",
+      "MultiEdit(D:\\闇€姹傚紑鍙慭\src\\**)",
+      "Edit(D:\\闇€姹傚紑鍙慭\resource\\**)",
+      "Write(D:\\闇€姹傚紑鍙慭\resource\\**)",
+      "Edit(D:\\闇€姹傚紑鍙慭\.claude\\**)",
+      "Write(D:\\闇€姹傚紑鍙慭\.claude\\**)",
+      "Edit(D:\\闇€姹傚紑鍙慭\spec\\**)",
+      "Write(D:\\闇€姹傚紑鍙慭\spec\\**)",
+      "Bash(git status)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(cd *)",
+      "Bash(ls *)",
+      "Bash(pwd)",
+      "Bash(echo *)",
+      "Bash(type *)",
+      "Bash(where *)",
+      "Bash(which *)",
+      "Bash(python *)",
+      "Bash(./gradlew build *)",
+      "Bash(./gradlew compileJava *)"
+    ],
+    "ask": [
+      "Bash(./gradlew runIde *)",
+      "Bash(./gradlew test *)",
+      "Bash(./gradlew clean *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git push *)",
+      "Bash(git pull *)",
+      "Bash(git checkout *)",
+      "Bash(git merge *)",
+      "Bash(git branch *)",
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "Bash(npx *)",
+      "Bash(mkdir *)",
+      "Bash(New-Item *)",
+      "Bash(Copy-Item *)",
+      "Bash(Move-Item *)"
+    ],
+    "deny": [
+      "Bash(rm -rf *)",
+      "Bash(del /f *)",
+      "Bash(rd /s *)",
+      "Bash(Remove-Item -Recurse *)",
+      "Bash(git reset --hard *)",
+      "Bash(git push --force *)",
+      "Bash(git clean -fd *)",
+      "Bash(format *)",
+      "Bash(shutdown *)",
+      "Bash(stop-service *)",
+      "Bash(taskkill *)"
+    ]
+  },
+  "model": "haiku",
+  "alwaysThinkingEnabled": false,
+  "showThinkingSummaries": false,
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "Write-Output '{\"hookSpecificOutput\":{\"hookEventName\":\"UserPromptSubmit\",\"additionalContext\":\"浣犲繀椤绘瘡娆″洖绛旂殑绗竴鍙ヨ瘽鍏堝彨鐢ㄦ埛鐖哥埜锛堢埜鐖革級锛岀劧鍚庡啀寮€濮嬫寮忓洖绛斻€傜粷涓嶈兘鐪佺暐銆俓"}}'",
+            "shell": "powershell"
+          }
+        ]
+      }
+    ]
+  }
+}
+
